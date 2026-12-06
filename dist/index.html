@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#091322">
+  <meta name="description" content="Maths Base 倍增守衛者：每隔數秒變換傳送門，從連續乘法進階至乘方、開方、對數及階乘的八關數學策略遊戲。">
+  <title>Maths Base · 倍增守衛者</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%230b2038'/%3E%3Cpath d='M32 7 52 32 32 57 12 32Z' fill='%231b96ea' stroke='%23a0f7ff' stroke-width='3'/%3E%3Cpath d='m20 22 24 20m0-20L20 42' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=5.0.0">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="homeBrand" aria-label="返回 Maths Base 主頁">
+          <span class="brand-mark" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M20 2 36 11v18L20 38 4 29V11L20 2Z" fill="#122c4d" stroke="#70d9ff" stroke-width="1.4"/><path d="m20 8 10 6v12l-10 6-10-6V14l10-6Z" fill="#1697e8" fill-opacity=".18" stroke="#65e4ff" stroke-width="1.2"/><path d="m14 14 12 12m0-12L14 26" stroke="#f4fdff" stroke-width="3.1" stroke-linecap="round"/><circle cx="20" cy="2" r="1.7" fill="#e3faff"/></svg></span>
+          <span class="brand-words"><b>MATHS BASE</b><small>倍增守衛者</small></span>
+        </button>
+        <div class="top-actions">
+          <button class="nav-button" id="worldNav"><span class="nav-symbol" aria-hidden="true">◈</span><span data-en="Worlds" data-zh="世界地圖">世界地圖</span></button>
+          <button class="nav-button" id="guideNav"><span class="nav-symbol" aria-hidden="true">?</span><span data-en="How to play" data-zh="遊戲玩法">遊戲玩法</span></button>
+          <button class="square-button sound-button" id="soundBtn" aria-label="開啟音效" title="音效關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="soundWaves" d="m16 9 5 6m0-6-5 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="homeScreen" class="home-screen">
+      <section class="launch-hero" aria-labelledby="heroTitle">
+        <div class="hero-art"></div><div class="hero-shade"></div>
+        <div class="hero-scanline"></div>
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span><span>Maths Base · 數學任務</span></span>
+          <h1 id="heroTitle">倍增<span>守衛者</span></h1>
+          <div class="hero-subtitle">運算變陣・智慧守護</div>
+          <p>傳送門每隔數秒變換運算。掌握倍增、乘方、開方、對數與階乘，帶領火花精靈修復八個數學世界。</p>
+          <div class="hero-actions">
+            <button id="startCampaign" class="button primary"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m6 3 11 7-11 7V3Z"/></svg><span id="startLabel">開始任務</span></button>
+            <button id="heroGuide" class="button secondary"><span class="ring-icon">?</span><span data-en="Mission guide" data-zh="任務指南">任務指南</span></button>
+          </div>
+          <div class="difficulty" aria-label="遊戲難度">
+            <span class="difficulty-label">遊戲模式</span>
+            <button class="mode-button" data-mode="cadet" aria-pressed="false"><span>初階</span></button>
+            <button class="mode-button active" data-mode="standard" aria-pressed="true"><span>標準</span></button>
+          </div>
+        </div>
+        <div class="hero-status">
+          <span class="status-cap"><span class="live-dot"></span> <span>基地已連線</span></span>
+          <div class="hero-status-main"><span id="heroCleared">0</span><span class="hero-status-denom">/ 8</span></div>
+          <span class="subtle">已修復的世界</span>
+          <div class="progress-track"><div id="heroProgress" class="progress-fill"></div></div>
+        </div>
+      </section>
+
+      <section class="world-section" id="worlds">
+        <div class="section-heading">
+          <div><span class="eyebrow mini">循序漸進 · 八重挑戰</span><h2>八個數學世界</h2></div>
+          <div class="campaign-seals"><span class="seal-symbol" aria-hidden="true">✦</span><div><strong id="sealCount">0 / 24</strong><small>守衛者印記</small></div></div>
+        </div>
+        <div id="worldGrid" class="world-grid" aria-label="選擇任務關卡"></div>
+      </section>
+
+      <section class="crew-strip">
+        <div class="crew-art" role="img" aria-label="四位 Maths Base 數學守衛者"></div>
+        <div class="crew-copy"><span class="eyebrow mini">守衛者團隊</span><h2>四位守衛者，共同使命。</h2><p>四位校服守衛者攜手操控火花精靈，在瞬息萬變的運算傳送門之間尋找最佳策略。</p><button id="crewGuide" class="button secondary">了解任務</button></div>
+      </section>
+      <footer class="home-footer"><span>MATHS BASE <span class="footer-divider">／</span> 自主學習，按自己的步伐前進。</span><span>倍增守衛者・運算變陣 · 5.0</span></footer>
+    </main>
+
+    <main id="gameScreen" class="game-screen" hidden>
+      <div class="game-world-backdrop" id="gameBackdrop"></div>
+      <div class="game-layout">
+        <section class="arena-frame" aria-label="遊戲場地">
+          <div class="match-hud">
+            <div class="hud-cell allied"><span class="hud-label"><span class="hud-dot blue"></span><span>藍色火花</span></span><strong id="blueStat">0</strong></div>
+            <div class="hud-cell rivals"><span class="hud-label"><span class="hud-dot red"></span><span>異常能量</span></span><strong id="redStat">0</strong><div class="meter"><div id="redMeter" class="meter-red"></div></div></div>
+            <div class="hud-cell core"><span class="hud-label"><span class="hud-dot gold"></span><span>核心能量</span></span><strong id="coreStat">100%</strong><div class="meter"><div id="coreMeter" class="meter-blue"></div></div></div>
+            <div class="hud-cell clock"><span class="hud-label">遊戲時間</span><strong id="timeStat">00:00</strong></div>
+            <div class="hud-cell shift" id="shiftCell"><span class="hud-label">下次變換</span><strong id="shiftStat">10 秒</strong><div class="meter"><div id="shiftMeter" class="meter-shift"></div></div></div>
+          </div>
+          <section class="crowd-status" aria-label="場內紅藍能量比例及顯示倍率">
+            <div class="crowd-ratio"><span class="crowd-blue" id="blueShare">藍 0.0%</span><div class="crowd-ratio-track" id="crowdRatioTrack"><span id="blueRatioFill"></span><span id="redRatioFill"></span></div><span class="crowd-red" id="redShare">紅 100.0%</span></div>
+            <div class="crowd-scale"><span id="crowdVisible">場內精靈</span><span class="scale-divider"></span><span id="crowdScale">1 個 = 1 枚</span></div>
+          </section>
+          <div class="playfield" id="playfield">
+            <div class="field-art" id="fieldArt"></div>
+            <div class="field-vignette"></div>
+            <canvas id="arenaCanvas" tabindex="0" aria-label="使用方向鍵、數字鍵 1、2、3，或左右拖曳來選擇路線。"></canvas>
+            <canvas id="arenaLabels" class="arena-labels" aria-hidden="true"></canvas>
+            <div class="arena-left-stamp"><span class="live-dot"></span><span id="arenaWorld">第 01 關 · 連續乘法</span></div>
+            <button class="arena-fullscreen square-button" id="fullscreenBtn" title="全螢幕" aria-label="切換全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9V5h4m6 0h4v4m0 6v4h-4m-6 0H5v-4"/></svg></button>
+            <button class="arena-pause square-button" id="arenaPause" title="暫停" aria-label="暫停遊戲"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.7" height="14" rx="1"/><rect x="13.3" y="5" width="3.7" height="14" rx="1"/></svg></button>
+          </div>
+          <div class="lane-switches" id="laneSwitches" aria-label="路線選擇">
+            <button class="lane-button" data-lane="0" aria-pressed="false"><span class="lane-key">1</span><span class="lane-mult">×10</span><span class="lane-status">尚需 7 枚</span></button>
+            <button class="lane-button" data-lane="1" aria-pressed="false"><span class="lane-key">2</span><span class="lane-mult">×99</span><span class="lane-status">尚需 103 枚</span></button>
+            <button class="lane-button chosen" data-lane="2" aria-pressed="true"><span class="lane-key">3</span><span class="lane-mult">×3</span><span class="lane-status">已開啟</span></button>
+          </div>
+          <section class="rotation-console" aria-label="運算預測及變換預告">
+            <div class="current-trace"><span id="traceKind" class="trace-kind">每組 1 枚</span><div class="live-trace" id="stripTrace"><b id="stripInput">1</b><span class="trace-transition"><small id="stripFirst">×3</small><i>→</i></span><b id="stripMid">3</b><span class="trace-transition"><small id="stripShared">×99</small><i>→</i></span><b id="stripOutput">297</b></div></div>
+            <div class="next-rotation"><span class="next-label">下一輪</span><span><small>左</small><b id="nextLeft">×6</b></span><span><small>中</small><b id="nextCentre">×8</b></span><span><small>右</small><b id="nextRight">×12</b></span><span><small>共振</small><b id="nextShared">×85</b></span></div>
+          </section>
+          <div class="mobile-tools"><button class="button small secondary" id="mobileRune"><span class="rune-icon">✦</span><span>數學符文</span><span id="mobileRuneCount" class="count-tag">4</span></button><button class="button small secondary" id="mobileRestart">重新挑戰</button><button class="button small secondary" id="mobileWorlds">世界地圖</button></div>
+        </section>
+        <aside class="mission-panel" aria-label="任務控制及提示">
+          <section class="mission-art">
+            <img id="missionImage" src="assets/v3-stage-01.webp" alt="倍增起點場景">
+            <div class="mission-art-shade"></div>
+            <div class="mission-art-copy"><span id="missionIndex">第 01 關／共 08 關</span><h2 id="missionTitle">倍增起點</h2><div id="missionTopic">連續乘法</div></div>
+          </section>
+          <section class="panel-section mission-instructions">
+            <div class="panel-kicker"><span class="live-dot"></span><span>任務目標</span></div>
+            <p>觀察運算變化、適時改變路線並清除全部異常能量。請守護共振之門及召喚核心。</p>
+            <div id="statusTip" class="status-tip" role="status">為傳送門充能時，請適時使用已開啟的路線補充火花。</div>
+          </section>
+          <section class="panel-section route-panel">
+            <div class="panel-title"><h3>目前所選路線</h3><span id="routeTag" class="route-tag">右方路線</span></div>
+            <div class="route-equation math-trace"><div><small>輸入</small><strong id="routeInput">1</strong></div><span class="trace-transition"><small id="routeFirst">×3</small><i>→</i></span><div><small>第一道</small><strong id="routeMid">3</strong></div><span class="trace-transition"><small id="routeShared">×99</small><i>→</i></span><div><small>最終產出</small><strong id="routeOutput">297</strong></div></div>
+            <div class="route-caption" id="routeCaption">按目前運算估算；通過傳送門時才結算。</div>
+            <div class="gate-progress"><div id="unlockProgress"></div></div>
+            <div class="route-caption lower" id="routeProgressLabel">傳送門已開啟</div>
+            <div class="operation-rule" id="operationRule">n 代表整組火花數目。非整數向下取整；每道門的每組產出上限為 200 萬枚。</div>
+          </section>
+          <button class="math-rune-card" id="runeBtn"><span class="rune-diamond"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3 32 18 18 33 4 18 18 3Z" stroke="#ffe8aa" stroke-width="1.8"/><path d="M11 12h14M18 7v10m-7 7h14" stroke="#ffe2a0" stroke-width="2" stroke-linecap="round"/></svg></span><span class="rune-copy"><strong>數學符文</strong><small>答對題目可獲額外 8 枚火花</small></span><span class="count-tag" id="runeCount">4</span></button>
+          <div class="mission-tools"><button class="button secondary small" id="pauseBtn">暫停</button><button class="button secondary small" id="restartBtn">重新挑戰</button><button class="button secondary small" id="returnBtn">世界地圖</button></div>
+          <p class="touch-tip">左右拖曳場地或點按路線按鈕，無須鍵盤。</p>
+          <div class="keyboard-tip"><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <span>選擇路線</span></span><span><kbd>空白鍵</kbd> <span>暫停</span></span></div>
+        </aside>
+      </div>
+      <div class="game-toast" id="gameToast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" hidden aria-hidden="true">
+    <section class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section>
+  </div>
+  <script type="module" src="app.js?v=5.0.0"></script>
+</body>
+</html>
